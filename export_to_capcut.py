@@ -361,7 +361,7 @@ def export_project(
     dest_dir = local_capcut_dir / project_name
     if dest_dir.exists():
         shutil.rmtree(dest_dir, ignore_errors=True)
-    shutil.copytree(proj_dir, dest_dir, ignore=shutil.ignore_patterns("desktop.ini"))
+    shutil.copytree(proj_dir, dest_dir, ignore=shutil.ignore_patterns("desktop.ini"), dirs_exist_ok=True)
 
     # Chuẩn hóa tất cả đường dẫn bên trong draft trỏ thẳng vào thư mục CapCut Desktop đích
     post_process_capcut_draft(dest_dir, project_name, total_us, target_path=dest_dir)
@@ -412,7 +412,7 @@ if __name__ == "__main__":
 
     if args.project in ("ho_ca_koi", "all"):
         export_project(
-            project_name="Van_Phong_Khung_Long_Tap_02_Ho_Ca_Koi",
+            project_name="Van_Phong_Khung_Long_Tap_02_Ho_Ca_Koi_GiongB",
             frames_dir=WORKSPACE / "ho_ca_koi_frames",
             voices_dir=WORKSPACE / "carbon_ho_ca_koi_voices",
             voice_delay_sec=0.06,

@@ -222,7 +222,7 @@ ITEMS = [
         "sender": "Sếp", "color": "#1e3a8a",
         "show_header": True, "stack_mode": "append_same",
         "text": "Phải chịu, phải chịu",
-        "tts": "Phải chịu thôi.",
+        "tts": "[thở dài] Phải chịu thôi.",
         "pop_sfx": "assets/sfx_pop.mp3",
         "typing": False, "voice_delay": 0.06, "post_gap": 0.30,
     },
@@ -342,6 +342,7 @@ def main():
         end_card_female=False,
         n_candidates=6,
         reuse_cache=True,
+        style_preset="Thanh Bình",
     )
 
     manifest_rows = json.loads(manifest_path.read_text(encoding="utf-8"))

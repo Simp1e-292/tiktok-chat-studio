@@ -72,5 +72,10 @@ cit_voice_integration/voice_analysis/
 cit_voice_integration/voice_covers/
 cit_voice_integration/voice_covers_v2_clone/
 cit_voice_integration/voice_covers_v3_carbon/
+f5_tap2_voices/
+f5_tap2_frames/
+gemini_tap2_voices/
+gemini_tap2_frames/
 /*.mp4
 *.mp4.tmp
+demo_giong_bieu_cam/

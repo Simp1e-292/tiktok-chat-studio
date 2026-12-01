@@ -112,11 +112,14 @@ def synthesize_carbon_voices(
     end_card_female: bool = True,
     n_candidates: int = 6,
     reuse_cache: bool = True,
+    style_preset: Optional[str] = None,
 ) -> Path:
     """
     Tổng hợp thoại cho toàn bộ `ITEMS` của một tập video và xuất `manifest.json` chuẩn:
     - `mode="all_conbo"`  : Mọi nhân vật chat đều dùng giọng nam Carbon 3 tầng (chuẩn kênh Con Bò Đi Làm gốc).
     - `mode="dual_gender"`: Nhân vật `"gender": "male"` dùng Carbon 3 tầng; `"gender": "female"` dùng `Trúc Ly` (FP32).
+    - `style_preset`      : Nếu truyền tên preset (vd `"Thanh Bình"` — Giọng B kiểu Dev Step), giữ nguyên
+                            `speaker_emb` 3 tầng của Con Bò nhưng ghép `ref_codes` kể chuyện giàu nhấn nhá + mở biểu cảm.
     """
     setup_ffmpeg()
     out_dir = Path(out_dir)
@@ -132,6 +135,7 @@ def synthesize_carbon_voices(
         "end_card_female": end_card_female,
         "n_candidates": n_candidates,
         "reuse_cache": reuse_cache,
+        "style_preset": style_preset,
     }
     job_file.write_text(json.dumps(job_payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -173,6 +177,7 @@ def _run_worker_job(job_path: Path) -> int:
     end_card_female = bool(job["end_card_female"])
     n_candidates = int(job["n_candidates"])
     reuse_cache = bool(job["reuse_cache"])
+    style_preset = job.get("style_preset")
 
     refs = {
         "TELL": refs_dir / "ref_TELL.wav",
@@ -193,6 +198,7 @@ def _run_worker_job(job_path: Path) -> int:
             prev_map = {}
 
     tts = None
+    cross_voice_map: Dict[str, dict] = {}
 
     def get_tts():
         nonlocal tts
@@ -204,16 +210,31 @@ def _run_worker_job(job_path: Path) -> int:
                 precision="fp32",
                 backend="onnx",
             )
+            if style_preset:
+                preset_codes = tts.get_preset_voice(style_preset)["codes"]
+                for rk, rp in refs.items():
+                    emb, _ = tts.encode_reference(rp, denoise=False)
+                    cross_voice_map[rk] = {
+                        "speaker_emb": emb.astype(np.float32),
+                        "codes": preset_codes,
+                    }
+                print(f"  [Carbon-DevStep] Đã kích hoạt Giọng B: spk=ConBo(3reg) x style='{style_preset}'")
         return tts
 
     target_f0_map = {"TELL": 131.0, "ASK": 162.0, "DROP": 104.0}
     target_sps_map = {"TELL": 5.80, "ASK": 5.85, "DROP": 5.15}
-    all_temps = [0.42, 0.46, 0.50, 0.54, 0.58, 0.62]
+    all_temps = [0.64, 0.69, 0.73, 0.77, 0.81, 0.84] if style_preset else [0.42, 0.46, 0.50, 0.54, 0.58, 0.62]
     temps = all_temps[: max(1, min(len(all_temps), n_candidates))]
     manifest_out: List[Dict] = []
 
+    def strip_emotion_tags(txt: str) -> str:
+        return re.sub(r"\[[^\]]+\]|<\|emotion_\d+\|>", " ", txt)
+
+    def has_emotion_tag(txt: str) -> bool:
+        return bool(re.search(r"\[[^\]]+\]|<\|emotion_\d+\|>", txt))
+
     def count_vi_syllables(txt: str) -> int:
-        cleaned = re.sub(r"[^\w\s\-À-ỹ]", " ", txt)
+        cleaned = re.sub(r"[^\w\s\-À-ỹ]", " ", strip_emotion_tags(txt))
         return max(1, len([w for w in re.split(r"[\s\-]+", cleaned) if w]))
 
     def calc_active_sps(wav_arr: np.ndarray, sample_rate: int, n_syl: int) -> float:
@@ -271,7 +292,7 @@ def _run_worker_job(job_path: Path) -> int:
             row["gender"] = "female"
         else:
             reg = infer_register_for_item(row)
-            voice_tag = f"carbon_d3_fp32:3reg:{reg}"
+            voice_tag = f"carbon_d3_fp32:3reg:{reg}:style={style_preset}" if style_preset else f"carbon_d3_fp32:3reg:{reg}"
             row["gender"] = "male"
             row["register"] = reg
 
@@ -323,24 +344,37 @@ def _run_worker_job(job_path: Path) -> int:
         else:
             target_f0 = target_f0_map[reg]
             target_sps = target_sps_map[reg]
+            has_emo = has_emotion_tag(text)
             best_sc = -1e9
             best_wav = None
             f0_logged = 0.0
+            iqr_logged = 0.0
             active_sps_logged = target_sps
 
             for k, temp in enumerate(temps):
                 np.random.seed(2000 + int(it["idx"]) * 41 + k * 17)
-                raw = engine.infer(
-                    text=text,
-                    ref_audio=refs[reg],
-                    denoise=False,
-                    use_ref_codes=True,
-                    temperature=temp,
-                    top_k=20 if reg == "DROP" else 24,
-                    top_p=0.92,
-                    repetition_penalty=1.25,
-                    apply_watermark=False,
-                )
+                if style_preset and reg in cross_voice_map:
+                    raw = engine.infer(
+                        text=text,
+                        voice=cross_voice_map[reg],
+                        temperature=temp,
+                        top_k=26,
+                        top_p=0.94,
+                        repetition_penalty=1.22,
+                        apply_watermark=False,
+                    )
+                else:
+                    raw = engine.infer(
+                        text=text,
+                        ref_audio=refs[reg],
+                        denoise=False,
+                        use_ref_codes=True,
+                        temperature=temp,
+                        top_k=20 if reg == "DROP" else 24,
+                        top_p=0.92,
+                        repetition_penalty=1.25,
+                        apply_watermark=False,
+                    )
                 trimmed, _ = librosa.effects.trim(raw.astype(np.float32), top_db=48, frame_length=1024, hop_length=256)
                 if len(trimmed) < int(0.15 * sr):
                     trimmed = raw.astype(np.float32)
@@ -353,27 +387,41 @@ def _run_worker_job(job_path: Path) -> int:
                 if len(vf0) < 3:
                     sc = -500.0 - abs(active_sps - target_sps) * 28.0
                     med_f0 = 0.0
+                    iqr_st = 0.0
                 else:
                     med_f0 = float(np.median(vf0))
+                    q25, q75 = np.percentile(vf0, [25, 75])
+                    iqr_st = float(12.0 * np.log2(max(q75, 1.0) / max(q25, 1.0)))
                     st_err = abs(12.0 * np.log2(med_f0 / target_f0))
-                    if active_sps < 4.5 or active_sps > 6.3:
-                        sc = -200.0 - st_err * 5.0 - abs(active_sps - target_sps) * 28.0
+                    # Cộng điểm độ rộng ngữ điệu (nhấn nhá) khi chạy Giọng B (style_preset)
+                    iqr_bonus = 0.0
+                    if style_preset:
+                        iqr_target = 3.9 if reg != "DROP" else 2.8
+                        iqr_bonus = 18.0 - abs(iqr_st - iqr_target) * 3.5
+
+                    min_sps_ok = 3.2 if has_emo else 4.5
+                    max_sps_ok = 6.3
+                    sps_weight = 12.0 if has_emo else (18.0 if style_preset else 28.0)
+                    if active_sps < min_sps_ok or active_sps > max_sps_ok:
+                        sc = -200.0 + iqr_bonus - st_err * 5.0 - abs(active_sps - target_sps) * sps_weight
                     else:
-                        sc = 100.0 - st_err * 5.0 - abs(active_sps - target_sps) * 28.0
+                        sc = 100.0 + iqr_bonus - st_err * 5.0 - abs(active_sps - target_sps) * sps_weight
 
                 if sc > best_sc:
                     best_sc = sc
                     best_wav = trimmed
                     f0_logged = med_f0
+                    iqr_logged = iqr_st
                     active_sps_logged = active_sps
 
-            # Micro-Pace Clamp: khóa cứng active_sps vào đúng dải mục tiêu (TELL/ASK: 5.55-6.05, DROP: 4.95-5.35)
-            lo_band, hi_band = (4.95, 5.35) if reg == "DROP" else (5.55, 6.05)
-            if best_wav is not None and (active_sps_logged < lo_band or active_sps_logged > hi_band):
-                rate = float(np.clip(target_sps / max(0.5, active_sps_logged), 0.90, 1.12))
-                best_wav = apply_micro_atempo(best_wav, sr, rate, int(it["idx"]))
-                atempo_used = rate
-                active_sps_logged = calc_active_sps(best_wav, sr, n_syl)
+            # Micro-Pace Clamp: khóa cứng active_sps vào đúng dải mục tiêu (bỏ qua câu có thẻ thở dài/hắng giọng để giữ tự nhiên)
+            if not has_emo:
+                lo_band, hi_band = (4.95, 5.35) if reg == "DROP" else (5.55, 6.05)
+                if best_wav is not None and (active_sps_logged < lo_band or active_sps_logged > hi_band):
+                    rate = float(np.clip(target_sps / max(0.5, active_sps_logged), 0.90, 1.12))
+                    best_wav = apply_micro_atempo(best_wav, sr, rate, int(it["idx"]))
+                    atempo_used = rate
+                    active_sps_logged = calc_active_sps(best_wav, sr, n_syl)
 
         # Fade mượt 12ms đầu / 25ms cuối + chuẩn hóa RMS đồng nhất giữa các câu
         fade_in = min(int(0.012 * sr), len(best_wav) // 4)
