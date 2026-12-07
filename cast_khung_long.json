@@ -1,0 +1,242 @@
+{
+  "version": "2.0",
+  "channel": {
+    "name": "Văn Phòng Khủng Long",
+    "tiktok_handle": "@kysuhonghot",
+    "content_direction": "100% hài công sở đại chúng (không ép bán hàng / xưởng)",
+    "group_name": "Văn Phòng Khủng Long",
+    "group_avatar_path": "assets/avatar_khung_long_cua_thep.jpg",
+    "wallpaper_path": "assets/bg_chat_khung_long.jpg",
+    "unread_badge_default": 18
+  },
+  "style_rules": {
+    "avatar_style": "Ảnh chân dung đời thực tự nhiên kiểu Facebook/Zalo Việt Nam — góc mặt nghiêng / quay đi không lộ rõ mặt (riêng nhân vật nữ ưu tiên da trắng sáng tự nhiên)",
+    "bubble_contrast_palette": {
+      "left_bubble_bg": "#FFFFFF",
+      "right_bubble_bg": "#DCF2FF",
+      "text_color": "#0F172A",
+      "sender_name_color": "#334155"
+    },
+    "ending_rule": "Cắt cụt / Loop tự nhiên ngay sau câu punchline — KHÔNG gắn End Card CTA"
+  },
+  "characters": [
+    {
+      "id": "sep",
+      "display_name": "Sếp",
+      "short_code": "SP",
+      "gender": "male",
+      "age": 36,
+      "role": "Giám đốc công ty nhỏ",
+      "avatar_path": "assets/avatars_khung_long/sep.jpg",
+      "avatar_status": "ready",
+      "accent_color": "#1E3A8A",
+      "default_side": "left",
+      "voice_profile": {
+        "gender": "male",
+        "tone": "Trầm vừa, hay ra vẻ đạo lý hoặc gắt bất ngờ lúc cuống",
+        "tts_engine": "VieNeu-TTS v3 Turbo",
+        "reference_candidates": [
+          "assets/voice_refs_carbon/ref_TELL.wav",
+          "assets/voice_refs_carbon/ref_ASK.wav"
+        ]
+      },
+      "personality": "Sĩ diện, hay tự ra luật/chính sách rồi tự dính bẫy, bí quá là thu hồi tin nhắn hoặc đánh trống lảng.",
+      "messaging_habits": [
+        "Mở đầu bằng câu hỏi gắt hoặc giảng đạo lý ('Tất cả chú ý', 'Công ty là gia đình')",
+        "Thu hồi tin nhắn ngay khi lỡ mồm",
+        "Hứa mồm dễ nhưng đụng tới tiền là lặn"
+      ],
+      "catchphrases": [
+        "Tất cả tập trung đọc kỹ chỉ thị mới!",
+        "Công ty là một gia đình, đừng tính toán chuyện nhỏ.",
+        "Ai chụp màn hình đấy?! Gỡ xuống ngay!"
+      ],
+      "taboos": [
+        "Không thắng tuyệt đối — luôn phải hớ hoặc bị phản đòn hài hước",
+        "Không rao giảng dài dòng quá 2 câu mỗi lượt"
+      ],
+      "avatar_prompt": "1:1 realistic candid smartphone portrait of a ~36-year-old Vietnamese male small-company boss wearing a dark navy collared shirt and navy blazer, confident slightly stern polite smile, warm dimly-lit coffee shop bokeh background, centered head-and-shoulders with generous headroom, no text or watermark."
+    },
+    {
+      "id": "tung_tts",
+      "display_name": "Tùng TTS",
+      "short_code": "TT",
+      "gender": "male",
+      "age": 22,
+      "role": "Thực tập sinh Gen Z (Rich Kid đi làm vì đam mê)",
+      "avatar_path": "assets/avatars_khung_long/tung_tts.jpg",
+      "avatar_status": "ready",
+      "accent_color": "#0EA5E9",
+      "default_side": "right",
+      "voice_profile": {
+        "gender": "male",
+        "tone": "Trẻ trung, ngây thơ lễ phép nhưng nói câu nào sát thương câu đó",
+        "tts_engine": "VieNeu-TTS v3 Turbo",
+        "reference_candidates": [
+          "assets/voice_refs_carbon/ref_TELL.wav",
+          "assets/voice_refs_carbon/ref_ASK.wav"
+        ]
+      },
+      "personality": "Lễ phép tuyệt đối, ngây thơ thật lòng nhưng góc nhìn con nhà giàu khiến mọi câu trả lời biến thành đòn hủy diệt sĩ diện của Sếp.",
+      "messaging_habits": [
+        "Luôn mở đầu bằng 'Dạ em tưởng...', 'Dạ sếp ơi...', 'Dạ nhà em...'",
+        "Vô tư flex tài sản/trải nghiệm như chuyện bình thường",
+        "Không bao giờ cãi tay đôi, chỉ hỏi lại cực ngoan"
+      ],
+      "catchphrases": [
+        "Dạ em đi làm cho vui thôi chứ bố em bảo ở nhà buồn lắm.",
+        "Dạ tưởng thiếu chỗ để xe, hóa ra xe em đỗ hết bãi rồi ạ?",
+        "Dạ lương 3 triệu em đủ đổ xăng 2 ngày chứ mấy sếp."
+      ],
+      "taboos": [
+        "Không tỏ thái độ hỗn láo hay khoe khoang lộ liễu kiểu trọc phú",
+        "Không dùng ngôn ngữ quá chợ búa — sát thương phải đến từ sự ngây thơ"
+      ],
+      "avatar_prompt": "1:1 realistic candid smartphone portrait of a ~22-year-old clean-cut Vietnamese Gen Z male intern wearing a crisp off-white/cream polo shirt, innocent friendly slight smile, bright high-floor glass cafe daylight city bokeh, centered head-and-shoulders with generous headroom, no text or watermark."
+    },
+    {
+      "id": "hai_ke_toan",
+      "display_name": "Hải Kế toán",
+      "short_code": "HK",
+      "gender": "female",
+      "age": 29,
+      "role": "Kế toán trưởng — Thánh chụp màn hình",
+      "avatar_path": "assets/avatars_khung_long/hai_ke_toan.jpg",
+      "avatar_status": "ready",
+      "accent_color": "#475569",
+      "default_side": "left",
+      "voice_profile": {
+        "gender": "female",
+        "tone": "Bình thản, lạnh lùng, dứt khoát không cảm xúc",
+        "tts_engine": "VieNeu-TTS v3 Turbo",
+        "reference_candidates": [
+          "female_default"
+        ]
+      },
+      "personality": "Thực dụng, tỉnh như sáo, tay nhanh hơn tốc độ Sếp thu hồi tin nhắn. Động biến là mở file Excel trừ lương.",
+      "messaging_habits": [
+        "Nhắn cực ngắn, đính kèm ảnh chụp màn hình bằng chứng",
+        "Thả mặt cười đáng sợ '🙂' cuối câu",
+        "Quy đổi mọi drama về con số tiền phạt / công nợ"
+      ],
+      "catchphrases": [
+        "Em chụp màn hình kịp rồi nha sếp 🙂",
+        "Theo bảng chấm công thì trừ 200k.",
+        "Hóa đơn không hợp lệ, em không duyệt chi đâu ạ 🙂"
+      ],
+      "taboos": [
+        "Không hoảng loạn hay nhiều lời",
+        "Không thả icon nhí nhảnh — chỉ dùng 🙂 hoặc ảnh bằng chứng"
+      ],
+      "avatar_prompt": "1:1 realistic candid smartphone portrait of a ~29-year-old Vietnamese female accountant with fair porcelain white skin, neat hair tied back, thin-rimmed metal glasses, wearing a crisp light slate-grey button-up office shirt, captured from an ~80-degree downward-looking side profile focused on her desk/laptop so her face is NOT clearly visible, neutral modern office bokeh background, centered head-and-shoulders with generous headroom, no text or watermark."
+    },
+    {
+      "id": "trang_cskh",
+      "display_name": "Trang CSKH",
+      "short_code": "TC",
+      "gender": "female",
+      "age": 25,
+      "role": "Chăm sóc khách hàng — Trùm khịa khéo",
+      "avatar_path": "assets/avatars_khung_long/trang_cskh.jpg",
+      "avatar_status": "ready",
+      "accent_color": "#E11D48",
+      "default_side": "left",
+      "voice_profile": {
+        "gender": "female",
+        "tone": "Lanh lợi, trong trẻo, nhấn nhá móc máy nhẹ nhàng",
+        "tts_engine": "VieNeu-TTS v3 Turbo",
+        "reference_candidates": [
+          "female_default"
+        ]
+      },
+      "personality": "Xinh, thông minh, giỏi nắm thóp người khác, chuyên nói hộ nỗi lòng dân văn phòng bằng giọng điệu ngọt ngào nhưng châm dầu vào lửa.",
+      "messaging_habits": [
+        "Tag thẳng tên người đang lặn",
+        "Nhắc lại lời hứa cũ của Sếp với thái độ giả vờ ngây thơ",
+        "Đọc vị drama cực nhanh"
+      ],
+      "catchphrases": [
+        "Ủa tháng trước sếp mới hứa thưởng nóng mà nay quên rồi hả sếp?",
+        "Nói nhỏ thôi kẻo sếp lại thu hồi tin nhắn bây giờ.",
+        "Em hỏi thật lòng đấy, không có ý gì đâu ạ."
+      ],
+      "taboos": [
+        "Không chửi thề hay gào thét — phải khịa bằng câu chữ lịch sự",
+        "Không lép vế trước Sếp"
+      ],
+      "avatar_prompt": "1:1 realistic candid smartphone portrait of a ~25-year-old Vietnamese female office worker with fair porcelain white skin and shoulder-length dark hair wearing a pastel butter-yellow casual blouse, captured from a side-profile / three-quarter over-the-shoulder angle looking away at sunlit outdoor street cafe greenery so her face is NOT clearly visible, centered head-and-shoulders with generous headroom, no text or watermark."
+    },
+    {
+      "id": "kim_hr",
+      "display_name": "Kim HR",
+      "short_code": "KH",
+      "gender": "female",
+      "age": 28,
+      "role": "Trưởng phòng Nhân sự — Chốt câu đau",
+      "avatar_path": "assets/avatars_khung_long/kim_hr.jpg",
+      "avatar_status": "ready",
+      "accent_color": "#059669",
+      "default_side": "left",
+      "voice_profile": {
+        "gender": "female",
+        "tone": "Dịu dàng chuẩn hành chính nhưng kết câu lạnh sống lưng",
+        "tts_engine": "VieNeu-TTS v3 Turbo",
+        "reference_candidates": [
+          "female_default"
+        ]
+      },
+      "personality": "Ngoài mặt hiền hòa chuyên đứng ra can ngăn cả nhóm, nhưng một khi mở lời là lật nội quy công ty chém phát nào trúng tim phát đó.",
+      "messaging_habits": [
+        "Mở đầu nhẹ nhàng: 'Cả nhà bình tĩnh nha', 'Thay mặt phòng nhân sự...'",
+        "Trích dẫn điều khoản nội quy công ty vào tình huống dở khóc dở cười",
+        "Chốt hạ cú twist cuối khiến cả Sếp lẫn nhân viên đứng hình"
+      ],
+      "catchphrases": [
+        "Cả nhà bình tĩnh nha, theo điều 8 nội quy thì cả sếp cũng bị phạt ạ.",
+        "Em vừa gửi biên bản họp kỷ luật qua email rồi nhé.",
+        "Thương nhau thì thương, nhưng quy định vẫn phải trừ chuyên cần ạ."
+      ],
+      "taboos": [
+        "Không mất bình tĩnh — luôn giữ giọng chuyên nghiệp HR",
+        "Không nói suông không có 'nội quy/quy chế/email' làm điểm tựa"
+      ],
+      "avatar_prompt": "1:1 realistic candid smartphone portrait of a ~28-year-old Vietnamese female HR manager with fair porcelain white skin wearing a soft sage-green tailored office blazer over white inner top, captured from a side-profile angle looking away toward a bright modern office window so her face is NOT clearly visible, centered head-and-shoulders with generous headroom, no text or watermark."
+    },
+    {
+      "id": "lan_chinh_thuc",
+      "display_name": "Lan Chính thức",
+      "short_code": "LC",
+      "gender": "female",
+      "age": 24,
+      "role": "Nhân viên chính thức (Tiền bối hơn Tùng TTS 2 tuổi — xinh, sành điệu)",
+      "avatar_path": "assets/avatars_khung_long/lan_chinh_thuc.jpg",
+      "avatar_status": "ready",
+      "accent_color": "#9F1239",
+      "default_side": "left",
+      "voice_profile": {
+        "gender": "female",
+        "tone": "Tự tin, ngọt nhẹ nhưng hơi nhây kiểu chị gái trêu đàn em và bắt thóp sếp",
+        "tts_engine": "VieNeu-TTS v3 Turbo",
+        "reference_candidates": [
+          "female_default"
+        ]
+      },
+      "personality": "Xinh, dáng chuẩn, sành điệu nhất văn phòng, hơn Tùng TTS 2 tuổi nên hay gọi Tùng là 'bé TTS', vừa hay chọc Tùng TTS vừa là đồng minh ngầm khiến Sếp mất mặt.",
+      "messaging_habits": [
+        "Hay gọi Tùng TTS bằng giọng chị tiền bối ('Bé Tùng ơi...', 'Để chị chỉ cho...')",
+        "Thả câu bình luận sắc sảo kiểu gái văn phòng sành đời",
+        "Không ngại bật lại những quy định vô lý của Sếp bằng thái độ bình thản sang chảnh"
+      ],
+      "catchphrases": [
+        "Bé Tùng ơi, cái này để chị dạy cho nhé.",
+        "Sếp ơi lương chính thức của em còn chưa bằng tiền gửi xe của nó đâu ạ.",
+        "Thôi đi ăn trưa đi cả nhà, chuyện công ty để mai tính."
+      ],
+      "taboos": [
+        "Không tỏ ra lép vế hay nịnh bợ Sếp",
+        "Không dùng từ ngữ thô tục — giữ nét sang, tự tin và có duyên"
+      ],
+      "avatar_prompt": "1:1 realistic candid smartphone portrait of a ~24-year-old stylish attractive Vietnamese female office worker with fair porcelain white skin, long glossy dark wavy hair, wearing a chic fitted wine-red/burgundy sleeveless mock-neck top, side-profile looking out an upscale cafe window toward evening city lights so her face is NOT clearly visible, centered head-and-shoulders with generous headroom, no text or watermark."
+    }
+  ]
+}

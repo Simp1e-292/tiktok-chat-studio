@@ -79,3 +79,10 @@ gemini_tap2_frames/
 /*.mp4
 *.mp4.tmp
 demo_giong_bieu_cam/
+seed_vc_integration/
+demo_conbo_vc/
+carbon_tap01_voices/
+carbon_tap03_voices/
+conbo_v2_*_voices/
+tap*_frames/
+/*_voice_preview.wav

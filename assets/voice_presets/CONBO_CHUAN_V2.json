@@ -1,0 +1,39 @@
+{
+  "preset_id": "CONBO_CHUAN_V2",
+  "aliases": [
+    "Con Bò Chuẩn V2",
+    "ConBo_V2_Clean",
+    "CONBO_CHUAN"
+  ],
+  "description": "Giọng nam kể chuyện phong cách Con Bò Đi Làm (sạch rè, giữ trọn cảm xúc Gemini 3.8 Flash TTS qua Seed-VC F0-44k FP32 + EQ AB_07 gentle).",
+  "tts_stage": {
+    "provider": "gemini_3_8_flash_tts",
+    "key_pool_module": "gemini_key_pool.py",
+    "voice_id": "vi-vn-advisor-2"
+  },
+  "vc_stage": {
+    "engine_module": "conbo_vc_engine.py",
+    "engine_class": "ConBoVoiceConverter",
+    "mode": "f0_44k",
+    "device": "cuda",
+    "fp32_required": true,
+    "ref_audio": "assets/voice_refs_carbon/ref_ASK.wav",
+    "ref_f0_hz": 158.5,
+    "diffusion_steps": 60,
+    "inference_cfg_rate": 0.45,
+    "auto_f0_adjust": false,
+    "smart_semitone_rules": [
+      { "min_f0_hz": 175.0, "max_f0_hz": 999.0, "semi_tone_shift": -1.8, "note": "Hỏi cao / hốt hoảng -> hạ nhẹ vừa đủ" },
+      { "min_f0_hz": 145.0, "max_f0_hz": 175.0, "semi_tone_shift": -0.8, "note": "Gắt / nhấn cao -> hạ nhẹ, giữ sáng sạch" },
+      { "min_f0_hz": 126.0, "max_f0_hz": 145.0, "semi_tone_shift": 0.0,  "note": "Quãng trung chuẩn -> giữ nguyên mượt sạch" },
+      { "min_f0_hz": 0.0,   "max_f0_hz": 126.0, "semi_tone_shift": 1.2,  "note": "Câu trầm <126Hz -> nâng +1.2st đẩy khỏi vùng rè hạt" }
+    ]
+  },
+  "post_stage": {
+    "function": "apply_conbo_ab07_eq_and_master",
+    "gentle": true,
+    "target_lufs": -12.8,
+    "eq_chain": "highpass=f=115,lowpass=f=8500,equalizer=f=170:t=q:w=1.1:g=-3.0,equalizer=f=340:t=q:w=1.0:g=-1.8,equalizer=f=2200:t=q:w=1.1:g=1.4,acompressor=threshold=-19dB:ratio=1.6:attack=10:release=115:makeup=1.1"
+  },
+  "sample_wav": "assets/voice_presets/CONBO_CHUAN_V2_sample.wav"
+}

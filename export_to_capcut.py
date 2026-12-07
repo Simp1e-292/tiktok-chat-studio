@@ -224,6 +224,7 @@ def export_project(
     voices_dir: Path,
     voice_delay_sec: float = 0.06,
     carbon_ab07: bool = False,
+    already_mastered: bool = False,
     cover_frame: str = "ev_00.png",
 ):
     local_capcut_dir = Path(os.path.expandvars(r"%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft"))
@@ -312,7 +313,7 @@ def export_project(
         if it.get("audio_file") and it["kind"] in ("msg", "end_card"):
             v_src = voices_dir / it["audio_file"]
             if v_src.exists():
-                if carbon_ab07:
+                if carbon_ab07 and not already_mastered:
                     v_dst = proj_assets / f"{v_src.stem}_ab07.wav"
                     _render_ab07_voice_clip(v_src, v_dst, is_female=(it.get("gender") == "female"))
                 else:
@@ -321,7 +322,8 @@ def export_project(
                         shutil.copy2(v_src, v_dst)
                 v_mat = AudioMaterial(str(v_dst))
                 v_start_us = s_us + int(round(v_delay * 1_000_000))
-                _safe_add_audio("Track_Voiceover", v_mat, v_start_us, v_mat.duration, volume=1.15 if carbon_ab07 else 1.08)
+                base_vol = float(it.get("voice_vol", 1.0)) if already_mastered else (1.15 if carbon_ab07 else 1.08)
+                _safe_add_audio("Track_Voiceover", v_mat, v_start_us, v_mat.duration, volume=base_vol)
                 v_end_us = v_start_us + v_mat.duration
 
         # 3. After SFX / Meme SFX (Carbon AB_07) hoặc legacy SFX
@@ -330,7 +332,7 @@ def export_project(
             sfx_src = WORKSPACE / after_rel
             if sfx_src.exists():
                 if carbon_ab07 and it.get("after_sfx"):
-                    if it["kind"] in ("sys_time", "sys_recall"):
+                    if it["kind"] in ("sys_time", "sys_recall", "media_shot"):
                         sfx_start_us = s_us
                         sfx_dur_s = float(it.get("after_sfx_dur", ev["duration"]))
                         vol = float(it.get("after_sfx_vol", 0.88))
@@ -404,12 +406,52 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Xuất dự án video sang CapCut Desktop PC")
     parser.add_argument(
         "--project",
-        choices=["ho_ca_koi", "be_boi", "tap_01", "all"],
-        default="ho_ca_koi",
-        help="Chọn dự án cần xuất vào CapCut Desktop (mặc định: ho_ca_koi)",
+        choices=["khunglong_tap01", "khunglong_tap02", "khunglong_tap03", "khunglong_tap04", "ho_ca_koi", "be_boi", "tap_01", "all"],
+        default="khunglong_tap01",
+        help="Chọn dự án cần xuất vào CapCut Desktop (mặc định: khunglong_tap01)",
     )
     args = parser.parse_args()
 
+    if args.project in ("khunglong_tap01", "all"):
+        export_project(
+            project_name="Van_Phong_Khung_Long_Tap_01_Chao_Mung_Tung_TTS",
+            frames_dir=WORKSPACE / "tap01_frames",
+            voices_dir=WORKSPACE / "conbo_v2_tap01_voices",
+            voice_delay_sec=0.05,
+            carbon_ab07=True,
+            already_mastered=True,
+            cover_frame="ev_03.png",
+        )
+    if args.project in ("khunglong_tap02", "all"):
+        export_project(
+            project_name="Van_Phong_Khung_Long_Tap_02_An_Lau_Nha_Tung",
+            frames_dir=WORKSPACE / "tap02_frames",
+            voices_dir=WORKSPACE / "conbo_v2_tap02_voices",
+            voice_delay_sec=0.05,
+            carbon_ab07=True,
+            already_mastered=True,
+            cover_frame="ev_03.png",
+        )
+    if args.project in ("khunglong_tap03", "all"):
+        export_project(
+            project_name="Van_Phong_Khung_Long_Tap_03_Cham_Cong_Di_Muon",
+            frames_dir=WORKSPACE / "tap03_cham_cong_frames",
+            voices_dir=WORKSPACE / "conbo_v2_tap03_cham_cong_voices",
+            voice_delay_sec=0.05,
+            carbon_ab07=True,
+            already_mastered=True,
+            cover_frame="ev_07.png",
+        )
+    if args.project in ("khunglong_tap04", "all"):
+        export_project(
+            project_name="Van_Phong_Khung_Long_Tap_04_Dieu_Hoa_28_Do",
+            frames_dir=WORKSPACE / "tap04_dieu_hoa_frames",
+            voices_dir=WORKSPACE / "conbo_v2_tap04_dieu_hoa_voices",
+            voice_delay_sec=0.05,
+            carbon_ab07=True,
+            already_mastered=True,
+            cover_frame="ev_14.png",
+        )
     if args.project in ("ho_ca_koi", "all"):
         export_project(
             project_name="Van_Phong_Khung_Long_Tap_02_Ho_Ca_Koi_GiongB",
